@@ -1790,5 +1790,124 @@
     "title": "A Plot is Worth a Thousand Tests",
     "section": "References",
     "text": "References\n\n\n\n\nBelsley, David A., Edwin Kuh, and Roy E. Welsch. 1980. Regression Diagnostics: Identifying Influential Data and Sources of Collinearity. 14. [pr.]. Wiley Series in Probability and Mathematical Statistics. Wiley.\n\n\nBuja, Andreas, Dianne Cook, Heike Hofmann, et al. 2009. “Statistical Inference for Exploratory Data Analysis and Model Diagnostics.” Philosophical Transactions of the Royal Society of London A: Mathematical, Physical and Engineering Sciences 367 (1906): 4361–83. https://doi.org/10.1098/rsta.2009.0120.\n\n\nCook, R. Dennis, and Sanford Weisberg. 1982. “Criticism and Influence Analysis in Regression.” Sociological Methodology 13: 313–61. https://doi.org/10.2307/270724.\n\n\nDraper, N. R., and H. Smith. 1998. Applied Regression Analysis. 1st ed. Wiley Series in Probability and Statistics. Wiley. https://books.google.com/books?id=d6NsDwAAQBAJ.\n\n\nMason, Harriet, Stuart Lee, Ursula Laa, and Dianne Cook. 2024. Numbats/Cassowaryr. NUMBATS: Non-Uniform Monash Business Analytics Team repo for joint projects, released April 30. https://github.com/numbats/cassowaryr.\n\n\nMontgomery, Douglas C., and Elizabeth A. Peck. 1982. Introduction to Linear Regression Analysis. John Wiley & Sons.\n\n\nVanderPlas, Susan, Christian Röttger, Dianne Cook, and Heike Hofmann. 2021. “Statistical Significance Calculations for Scenarios in Visual Inference.” Stat 10 (1). https://doi.org/10.1002/sta4.337."
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization",
+    "href": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Goals of Uncertainty Visualization",
+    "text": "Goals of Uncertainty Visualization\nCommunicate the Legitimacy of Conclusions"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-1",
+    "href": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-1",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Goal(s) of Uncertainty Visualization",
+    "text": "Goal(s) of Uncertainty Visualization\nCommunicate the Legitimacy of Conclusions\n\n\n\n\nRequires understanding\n\nwhat error bars show (variance)\nhow the error bar is computed (\\(\\pm 1 \\sigma\\))\nhow that translates to real data (most data within 2*bars)"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-2",
+    "href": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-2",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Goal(s) of Uncertainty Visualization",
+    "text": "Goal(s) of Uncertainty Visualization\nCommunicate the Legitimacy of Conclusions"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-3",
+    "href": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-3",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Goal(s) of Uncertainty Visualization",
+    "text": "Goal(s) of Uncertainty Visualization\nTransparency\nIn a survey of 90 “visualization authors” recruited from the InfoVis community, respondents mentioned the\n\nimportance of transparency in presentations of data, suggesting that omitting uncertainty was misleading or even lying. 1\n\nHullman, Jessica. 2020. “Why Authors Don’t Visualize Uncertainty.” IEEE Transactions on Visualization and Computer Graphics 26(1):130–39. doi:10.1109/TVCG.2019.2934287."
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-4",
+    "href": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-4",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Goal(s) of Uncertainty Visualization",
+    "text": "Goal(s) of Uncertainty Visualization\nMaking accurate decisions under uncertainty\n\nVisualizing uncertainty is just the first step\nUltimate goal: Use the uncertainty to\n\ncommunicate effectively\nsupport better decision-making\n\n\nRequires understanding how we perceive and use charts – whether deterministic or distributional"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#how-should-it-look",
+    "href": "12-LACSC-TIES/index.html#how-should-it-look",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "How should it look?",
+    "text": "How should it look?\n\nStatistical validity should translates to perceptual ease\n\nThe higher the variance on an estimate, the harder that estimate is to extract from the plot"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#dont-want-to-just-show-uncertainty",
+    "href": "12-LACSC-TIES/index.html#dont-want-to-just-show-uncertainty",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Don’t want to just “show uncertainty”",
+    "text": "Don’t want to just “show uncertainty”\n\n\n\nI want to do it in a way that is statistically sensible\nStatistical properties are what differentiate us from the animals"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#what-statistical-properties",
+    "href": "12-LACSC-TIES/index.html#what-statistical-properties",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "What statistical properties?",
+    "text": "What statistical properties?\nVisualisations are functions"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#what-statistical-properties-1",
+    "href": "12-LACSC-TIES/index.html#what-statistical-properties-1",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "What statistical properties?",
+    "text": "What statistical properties?\n… that are being applied to a random variable"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#what-statistical-properties-2",
+    "href": "12-LACSC-TIES/index.html#what-statistical-properties-2",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "What statistical properties?",
+    "text": "What statistical properties?\nSo they should follow continuous mapping theorem"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#a-density-plot-under-this-system",
+    "href": "12-LACSC-TIES/index.html#a-density-plot-under-this-system",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "A density plot under this system",
+    "text": "A density plot under this system\n\n\nFigure 1"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#make-this-into-a-ggplot2-extension",
+    "href": "12-LACSC-TIES/index.html#make-this-into-a-ggplot2-extension",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Make this into a ggplot2 extension",
+    "text": "Make this into a ggplot2 extension\nI want a package that does this for every geom & stat"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#minds-eye-code",
+    "href": "12-LACSC-TIES/index.html#minds-eye-code",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Minds eye code",
+    "text": "Minds eye code\nThe function is the same. The input is different\n\n# determinsitic ggplot\nggplot(deterministic_data) +\n  geom_tile(aes(x=x, y=y, fill=z))\n\n# random variable ggplot\nggplot(random_data) +\n  geom_tile(aes(x=x, y=y, fill=random_z))"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#its-a-simple-problem",
+    "href": "12-LACSC-TIES/index.html#its-a-simple-problem",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Its a simple problem…",
+    "text": "Its a simple problem…"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#that-we-make-even-simpler",
+    "href": "12-LACSC-TIES/index.html#that-we-make-even-simpler",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "… that we make even simpler",
+    "text": "… that we make even simpler\n\n\n\nRepresent as a set of samples from the random matrix\nOnly distribution representation that can be subbed into any ggplot2 function\n\nMean/median brings us back to the original problem\nPDF leads to the geom_rug problem\nQuantiles need an ordering (problem in figure)"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#and-even-simpler-again",
+    "href": "12-LACSC-TIES/index.html#and-even-simpler-again",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "… and even simpler again",
+    "text": "… and even simpler again\n\nStart off with a choropleth map, geom_sf"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#spatial-plots",
+    "href": "12-LACSC-TIES/index.html#spatial-plots",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Spatial Plots",
+    "text": "Spatial Plots\n\n\n\nggplot(toy_temp_mean) +\n  geom_sf(aes(geometry=county_geometry, \n              fill=temp_mean), linewidth=0) +\n  scale_fill_gradientn(colours = basecols) +\n  theme_map() +\n  theme(legend.position = \"bottom\") +\n  ggtitle(\"ggplot2\")\n\n\n\n\n\n\n\n\n\n\nggplot(toy_temp_dist) + \n  geom_sf_sample(aes(geometry = county_geometry, \n                     fill=temp_dist), linewidth=0, times=50) + \n  scale_fill_gradientn(colours = basecols) +\n  theme_map() +\n  theme(legend.position = \"bottom\") +\n  ggtitle(\"ggdibbler\")"
   }
 ]
