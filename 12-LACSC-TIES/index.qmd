@@ -1,0 +1,516 @@
+---
+format: 
+  revealjs:
+    navigation-mode: vertical
+    theme: ../libs/usu/inverse.scss
+    includes:
+      in_header: ../libs/usu/header.html
+    logo: ../libs/usu/usu-sq.png
+    lib_dir: libs
+    embed-resources: true
+---
+
+```{r}
+#| cache: false
+#| label: setup
+
+library(tidyverse)
+library(ggdibbler)
+library(distributional)
+library(patchwork)
+library(colorspace)
+library(sf)
+library(ggthemes)
+library(kableExtra)
+library(ggthemes)
+library(ggdist)
+theme_set(theme_bw())
+```
+
+# Why Visualize Uncertainty?
+
+## Goals of Uncertainty Visualization
+
+Communicate the Legitimacy of Conclusions
+
+```{r}
+#| fig-alt: A set of two distributional bar charts made up of 100 samples each. A black line at y=5 stretches across both charts. The first chart has red bars and is labeled 'amateurs' with a silly face emoji, and has extremely high variance, with most bars between 1 and 9. The second is labeled 'serious science' with a microscope emoji and has very low variance, with almost all bars between 4.5 and 5.5. 
+#| fig-width: 4
+#| fig-height: 2
+#| fig-dpi: 300
+set.seed(2049809823)
+tibble(x = dist_normal(5, c(.2, 2)), label = c("Serious science! 🔬", "Amateurs 🥸")) |>
+  sample_expand(times=100) |>
+  group_by(label) |>
+  summarize(mean = mean(x), se = sd(x), lb = mean-se, ub = mean+se) |>
+  ggplot() + geom_hline(yintercept=5) + 
+  geom_col(aes(x = label, y = mean, fill = label)) + 
+  geom_errorbar(aes(x = label, ymin = lb, ymax = ub), width = .2) + 
+  guides(fill = 'none') + theme(axis.title = element_blank()) 
+ggsave(filename = "uncertainty-bar-chart.png", width=6, height =3, dpi = 300, units = "in")
+
+```
+
+
+## Goal(s) of Uncertainty Visualization
+
+Communicate the Legitimacy of Conclusions
+
+::: columns
+::: column
+![](uncertainty-bar-chart.png){fig-alt="Bar chart showing two groups: amateurs and serious science. The amateurs bar has a much larger error bar than the serious science bar."}
+:::
+
+::: column
+Requires understanding
+
+- what error bars show (variance)
+- how the error bar is computed ($\pm 1 \sigma$)
+- how that translates to real data  (most data within 2*bars)
+:::
+:::
+
+## Goal(s) of Uncertainty Visualization
+
+Communicate the Legitimacy of Conclusions
+
+```{r}
+#| fig-alt: A set of two distributional bar charts made up of 100 samples each. A black line at y=5 stretches across both charts. The first chart has red bars and is labeled 'amateurs' with a silly face emoji, and has extremely high variance, with most bars between 1 and 9. The second is labeled 'serious science' with a microscope emoji and has very low variance, with almost all bars between 4.5 and 5.5. 
+#| fig-width: 6
+#| fig-height: 3
+#| fig-dpi: 300
+set.seed(2049809823)
+tibble(x = dist_normal(5, c(.2, 2)), label = c("Serious science! 🔬", "Amateurs 🥸")) |>
+  ggplot() + geom_hline(yintercept=5) + 
+  geom_col_sample(aes(x = label, y = x, fill = label), times= 100) + guides(fill = 'none') + theme(axis.title = element_blank()) + scale_y_continuous_distribution(breaks=c(0:10))
+
+```
+
+
+
+## Goal(s) of Uncertainty Visualization
+
+Transparency
+
+In a survey of 90 "visualization authors" recruited from the InfoVis community, respondents mentioned the
+
+> importance of transparency in presentations of data, suggesting that omitting uncertainty was misleading or even lying. ^[Hullman, Jessica. 2020. “Why Authors Don’t Visualize Uncertainty.” IEEE Transactions on Visualization and Computer Graphics 26(1):130–39. doi:10.1109/TVCG.2019.2934287.]
+
+
+
+
+
+# Uncertainty Visualization Wishlist
+
+## How should it look?
+-   Statistical validity should translates to perceptual ease
+    -   The higher the variance on an estimate, the harder that estimate is to extract from the plot
+
+:::::: columns
+::: {.column width="30%"}
+![](images/noise.svg){fig-alt="Noise is written in large red letters (with variation around it) and signal is written in much smaller letters that are still visible through the noise."}
+:::
+::: {.column width="30%"}
+
+:::
+::: {.column width="30%"}
+![](images/signal.svg){fig-alt="Signal is written in large blue letters with noise in fuzzier red letters behind it."}
+:::
+::::::
+
+## Don't want to just "show uncertainty"
+
+::::: columns
+::: {.column width="40%"}
+- I want to do it in a way that is statistically sensible
+- Statistical properties are what differentiate us from the animals
+
+:::
+
+::: {.column width="60%"}
+![](images/how-long-can-a-sea-otter-stay-under-water-thesea-org-by-blane-perun.jpg){fig-align="center" fig-alt="Decorative image of a sea otter diving"}
+:::
+:::::
+
+
+## What statistical properties?
+Visualisations are functions
+
+![](images/visualfunction.jpeg){fig-align="center"}
+
+
+## What statistical properties?
+... that are being applied to a random variable
+
+![](images/replace.jpeg){fig-align="center"}
+
+
+## What statistical properties?
+So they should follow continuous mapping theorem
+![](images/visualcmt.jpeg){fig-align="center"}
+
+## A density plot under this system
+
+```{r}
+#| label: fig-dist-converge
+#| fig-align: center
+
+set.seed(1)
+density_data <- data.frame(xmean = rnorm(15, 163, 7),
+                           xse1 = rexp(15,0.5)) |>
+  mutate(xse2 = 0.3*xse1, 
+         xse3 = 0.05*xse1)
+tsize = 12
+p1 <- ggplot(data = density_data) + 
+  geom_density_sample(aes(x=dist_normal(xmean, xse1)), times=100, 
+                      linewidth=0.1) +
+  scale_linewidth(range = c(0.1, 0.1)) +
+  xlab("Height") +
+  ggtitle(" ") + 
+  theme_classic() +
+  theme(plot.title = element_text(size = tsize))
+
+p2 <- ggplot(data = density_data) + 
+  geom_density_sample(aes(x=dist_normal(xmean, xse2)), times=100, 
+                      linewidth=0.1) +
+  scale_linewidth(range = c(0.1, 0.1)) +
+  xlab("Height") +
+  ggtitle("") + 
+  theme_classic() +
+  theme(plot.title = element_text(size = tsize))
+
+p3 <- ggplot(data = density_data) + 
+  geom_density_sample(aes(x=dist_normal(xmean, xse3)), times=100, 
+                      linewidth=0.1) +
+  scale_linewidth(range = c(0.1, 0.1)) +
+  xlab("Height") +
+  ggtitle("") + 
+  theme_classic() +
+  theme(plot.title = element_text(size = tsize))
+
+p4 <- ggplot(data = density_data) + 
+  geom_density_sample(aes(x=dist_normal(xmean, 0))) +
+  scale_linewidth(range = c(0.1, 0.1)) +
+  xlab("Height") +
+  ggtitle("geom_density!") + 
+  theme_classic() +
+  theme(plot.title = element_text(size = tsize))
+
+
+q1 <- ggplot(data = density_data) +
+  stat_slab(aes(xdist = dist_normal(xmean, xse1)), 
+            colour = "black", fill=NA,
+            linewidth = 0.5) +
+  xlab("Height") + ylab("density") +
+  ggtitle("") +  
+  theme_classic() +
+  theme(plot.title = element_text(size = tsize))
+
+q2 <- ggplot(data = density_data) +
+  stat_slab(aes(xdist = dist_normal(xmean, xse2)), 
+            colour = "black", fill=NA,
+            linewidth = 0.5) +
+  xlab("Height") + ylab("density") +
+  ggtitle("") + 
+  theme_classic() +
+  theme(plot.title = element_text(size = tsize))
+
+q3 <- ggplot(data = density_data) +
+  stat_slab(aes(xdist = dist_normal(xmean, xse3)), 
+            colour = "black", fill=NA,
+            linewidth = 0.5) +
+  xlab("Height") + ylab("density") +
+  ggtitle("") + 
+  theme_classic() +
+  theme(plot.title = element_text(size = tsize))
+
+q4 <- ggplot(data = density_data) +
+  stat_slab(aes(xdist = dist_normal(xmean, 0)), 
+            colour = "black", fill=NA,
+            linewidth = 0.5) +
+  xlab("Height") + ylab("density") +
+  ggtitle("geom_rug!") + 
+  theme_classic() +
+  theme(plot.title = element_text(size = tsize))
+
+pv <- ggplot() +
+  geom_segment(aes(x = 0, xend = 5, y = 1 ), arrow = arrow()) +
+  geom_text(aes(label = expression(sigma), x = -0.2, y = 1 ), size = 10) +
+  geom_text(aes(label = "0", x = 5.2, y = 1 ), size = 10) +
+  geom_text(aes(label = "as the variance approaches zero", x = 2.5, y = 1.1 ), size = 5) +
+  ylim(0.5,1.5) +
+  theme_void()
+
+
+pv / (p1 | p2 | p3 | p4 ) / (q1 | q2 | q3 | q4)
+
+```
+
+
+## Make this into a `ggplot2` extension
+I want a package that does this for every `geom` & `stat`
+
+![](images/visualconvergence.jpeg){fig-align="center"}
+
+
+## Minds eye code
+The function is the same. The input is different
+
+```{r}
+#| echo: true
+#| eval: false
+# determinsitic ggplot
+ggplot(deterministic_data) +
+  geom_tile(aes(x=x, y=y, fill=z))
+
+# random variable ggplot
+ggplot(random_data) +
+  geom_tile(aes(x=x, y=y, fill=random_z))
+```
+
+
+
+# Part 3: Making `ggdibbler`
+
+## Its a simple problem...
+
+![](images/simpleproblem.jpeg){fig-align="center"}
+
+
+## ... that we make even simpler {.smaller}
+  
+::::: columns
+::: {.column width="50%"}
+::: {.incremental}
+
+- Represent as a set of samples from the random matrix
+
+- Only distribution representation that can be subbed into any `ggplot2` function
+
+  - Mean/median brings us back to the original problem
+  
+  - PDF leads to the `geom_rug` problem
+  
+  - Quantiles need an ordering (problem in figure)
+  
+::: 
+
+:::
+
+::: {.column width="50%"}
+
+```{r}
+#| fig-align: center
+#| fig-height: 6
+#| fig-width: 6
+
+# Random intercept
+
+# Generate multivariate data
+set.seed(112)
+dist <- dist_multivariate_normal(mu = list(c(0,0)), 
+                                 #sigma = list(matrix(c(1,0,0,1), ncol=2)))
+                                 sigma = list(matrix(c(1,-0.8,-0.8,1), ncol=2)))
+dimnames(dist) <- c("x", "y")
+
+a <- quantile(dist, p = seq(0, 1, length.out = 100),
+              type = "marginal") 
+qdf <- tibble(x = unlist(a)[1:100],
+              y = unlist(a)[101:200]) |>
+  rownames_to_column() |>
+  mutate(rowname = as.numeric(rowname)) 
+
+b <- generate(dist, times = 100)
+sdf <- tibble(x = unlist(b)[1:100],
+              y = unlist(b)[101:200]) |>
+  rownames_to_column() |>
+  mutate(rowname = as.numeric(rowname),
+         distance = sqrt(x^2 + y^2),
+         rawdist = x + y)
+
+
+q1 <- qdf |>
+  ggplot() + 
+  geom_abline(aes(intercept = x, slope = 1, colour = x), 
+              alpha=0.7, linewidth=1.5) +
+  scale_colour_continuous_sequential(palette = "Batlow") +
+  scale_x_continuous_distribution(limits = c(-2,2)) +
+  scale_y_continuous_distribution(limits = c(-2,2)) +
+  ggtitle("a. quantile: intercept") +
+  theme(legend.position="none", plot.title = element_text(size = tsize))
+
+q2 <- sdf |>
+  ggplot() + 
+  geom_abline(aes(intercept = x, slope = 1, colour = x), 
+              alpha=0.5, linewidth=1.5) +
+  scale_colour_continuous_sequential(palette = "Batlow") +
+  scale_x_continuous_distribution(limits = c(-2,2)) +
+  scale_y_continuous_distribution(limits = c(-2,2)) +
+  ggtitle("b. sample: intercept") +
+  theme(legend.position="none", plot.title = element_text(size = tsize))
+
+q3 <- qdf |>
+  ggplot() + 
+  geom_abline(aes(intercept = x, slope = y, colour = rowname), 
+              alpha=0.7, linewidth=1.5) +
+  scale_colour_continuous_sequential(palette = "Batlow") +
+  scale_x_continuous_distribution(limits = c(-2,2)) +
+  scale_y_continuous_distribution(limits = c(-2,2)) +
+  ggtitle("c. quantile: intercept, slope") +
+  theme(legend.position="none", plot.title = element_text(size = tsize))
+
+q4 <- sdf |>
+  ggplot() + 
+  geom_abline(aes(intercept = x, slope = y, colour = rawdist), 
+              alpha=0.5, linewidth=1.5) +
+  scale_colour_continuous_sequential(palette = "Batlow") +
+  scale_x_continuous_distribution(limits = c(-2,2)) +
+  scale_y_continuous_distribution(limits = c(-2,2)) +
+  ggtitle("d. sample: intercept, slope") +
+  theme(legend.position="none", plot.title = element_text(size = tsize))
+
+
+q1 + q2 + q3 + q4 
+
+```
+
+:::
+:::::
+
+
+
+## ... and even simpler again
+- Start off with a choropleth map, `geom_sf`
+
+```{r}
+# get data
+load("data/my_map_data.rda")
+
+# seed for sampling
+set.seed(1997)
+
+# data dimension for sampling
+n <- dim(my_map_data)[1]
+
+# Make palettes
+longpal <- rev(sequential_hcl(13, palette = "YlOrRd"))
+basecols <- longpal[3:10]
+breaks <- 21:29 
+breakslong <- 18:32 
+names(basecols) <- seq(8)
+names(longpal) <- -1:11
+var_seq <- seq(0,12, by=3)
+
+my_map_data <- my_map_data |>
+  mutate(temp = 29 - 2*abs(scale(cent_lat) - sin(2*(scale(cent_long)))[,1]), # trend
+         highvar = runif(n, min=8, max=var_seq[5]), # high variance
+         lowvar = runif(n, min=2, max=4), # low variance
+         count_id = row_number()) |>
+  pivot_longer(cols=highvar:lowvar, names_to = "variance_class", values_to = "variance") |>
+  # add bivariate classes to data
+  mutate(bitemp = cut(temp, breaks=breaks, labels=seq(8)),
+         bivar = cut(variance, breaks=var_seq, labels=seq(4)),
+         biclass = paste(bitemp, bivar, sep="-")) |>
+  mutate(highlight = ifelse(count_id <= 5, TRUE, FALSE)) |>
+  mutate(temp = as.numeric(temp))
+
+###################### CHOROPLETH MAP ###################### 
+my_map_data |>
+  filter(variance_class=="lowvar") |>
+  ggplot() +
+  geom_sf(aes(fill = temp, 
+              geometry = geometry), colour=NA) + 
+  scale_fill_gradientn(colours = basecols) +
+  #theme_void() +
+  labs(fill = "temperature") +
+  theme_map() +
+  theme(legend.position = "inside", 
+        legend.position.inside = c(0.1, -0.2),
+        legend.direction = "horizontal",
+        legend.background = element_rect(fill=NA),
+        plot.title = element_text(size = 14)) 
+```
+
+
+## Spatial Plots  {.smaller}
+
+```{r spatialdata}
+#| echo: false
+# Make average summary of data
+toy_temp_mean <- toy_temp |> 
+  dplyr::group_by(county_name) |>
+  summarise(temp_mean = mean(recorded_temp))
+```
+
+::::: columns
+::: {.column width="50%"}
+
+```{r}
+#| echo: true
+#| fig-width: 4
+ggplot(toy_temp_mean) +
+  geom_sf(aes(geometry=county_geometry, 
+              fill=temp_mean), linewidth=0) +
+  scale_fill_gradientn(colours = basecols) +
+  theme_map() +
+  theme(legend.position = "bottom") +
+  ggtitle("ggplot2")
+
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{r}
+#| echo: true
+#| fig-width: 4
+
+ggplot(toy_temp_dist) + 
+  geom_sf_sample(aes(geometry = county_geometry, 
+                     fill=temp_dist), linewidth=0, times=50) + 
+  scale_fill_gradientn(colours = basecols) +
+  theme_map() +
+  theme(legend.position = "bottom") +
+  ggtitle("ggdibbler")
+```
+
+:::
+:::::
+
+```{r}
+seot <- read_csv("seot_selected_counts.csv")
+
+dive_rest_orig <- tribble(~prey, ~duration_mean, ~duration_se, ~duration_n, ~surface_mean, ~surface_se, ~surface_n,
+                     "Mussel", 38.3, 1.16, 161, 68.5, 2.81, 158,
+                     "Tunicate", 42.0, 15.14, 5, 48.0, 16.32, 5,
+                     "Sea star", 42.6, 6.19, 11, 59.0, 7.47, 11,
+                     "Clam", 57.9, 1.73, 181, 99.3, 5.03, 182,
+                     "Crab pugettia", 61.0, 6.40, 40, 119.7, 14.52, 37,
+                     "Crab cancer", 68.7, 5.10, 40, 293.1, 29.30, 47,
+                     "Abalone", 68.7, 15.45, 3, 431, 111.29, 4,
+                     "Small prey", 79.1, 2.94, 189, 99.9, 4.54, 188,
+                     "Octopus", 126.9, 14.55, 15, 160.5, 50.97, 13
+                     )
+
+dive_rest <- dive_rest_orig |>
+  pivot_longer(-prey) |>
+  separate("name", into = c("type", "stat")) |>
+  pivot_wider(names_from = stat, values_from = value) 
+```
+
+## Goal(s) of Uncertainty Visualization
+
+Making accurate decisions under uncertainty
+
+- Visualizing uncertainty is just the first step
+
+- Ultimate goal: Use the uncertainty to 
+
+    - communicate effectively
+
+    - support better decision-making    
+    
+[Requires understanding how we perceive and use charts -- whether deterministic or distributional]{.fragment}
+
+
