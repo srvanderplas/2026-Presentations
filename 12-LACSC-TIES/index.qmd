@@ -134,7 +134,7 @@ If a conclusion is weak, we should still be able to show that, but in a way that
 
 # Uncertainty Visualization Wishlist
 
-![](images/dear-santa.jpg){fig-alt="A christmas wishlist  that says "Dear Santa, my name is (handwritten) 'Susan'. I am (handwritten) 'too many' years old today. This year I have been Nice (handwritten) 'and' Naughty. My Christmas List wishes (handwritten) 'uncertainty visualization tools'. Your Friend, (handwritten) 'Susan Vanderplas'. The letter is bordered with candy canes and features a christmas tree and santa hat on the D in Dear Santa." width="30%"}
+![](images/dear-santa.jpg){alt="A christmas wishlist  that says "Dear Santa, my name is (handwritten) 'Susan'. I am (handwritten) 'too many' years old today. This year I have been Nice (handwritten) 'and' Naughty. My Christmas List wishes (handwritten) 'uncertainty visualization tools'. Your Friend, (handwritten) 'Susan Vanderplas'. The letter is bordered with candy canes and features a christmas tree and santa hat on the D in Dear Santa."}
 
 ::: notes
  
@@ -386,6 +386,8 @@ Harriet also very much wanted the syntax to be similar... which is not a small t
 
 # `ggdibbler`
 
+![](images/ggdibbler.png){fig-alt="Hex sticker for ggdibbler" width="30%"}
+
 ::: notes
 
 So, in this next section, I'm going to briefly explain how ggdibbler works, at a high level.
@@ -420,6 +422,7 @@ Then, the ggdibbler problem becomes how to map the distribution to each ggplot2 
   - PDF leads to the `geom_rug` problem
 
   - Quantiles need an ordering (problem in figure)
+  
 :::
 ::::
 
@@ -528,9 +531,10 @@ So, ggdibbler opts to work with distributions by sampling from them and plotting
 
 :::
 
-## ... and even simpler again
 
-- Start off with a choropleth map, `geom_sf`
+# Example: Spatial Data
+
+## Deterministic Map
 
 ```{r}
 # get data
@@ -590,7 +594,7 @@ Let's see how we translate this to a random chart with ggdibbler.
 
 :::
 
-## Spatial Plots {.smaller}
+## Comparison: Random vs. Deterministic {.smaller}
 
 ```{r spatialdata}
 #| echo: false
@@ -636,6 +640,46 @@ ggplot(toy_temp_dist) +
 :::
 :::::
 
+
+::: notes
+
+So, on the left you have the deterministic plot for comparison, along with the code to generate it, and on the right, you have the ggdibbler code and the random plot. 
+
+So, the first observation I'd offer is that the plots look similar enough, but the ggdibbler plot succeeds at some signal suppression -- it is not as obvious that there is a sinusoidal trend, but it is still visible -- you just have to look carefully to see it through the noise. That is, we're successfully showing both the effect and the variability in the overall data. 
+
+The second observation here is that the code is structured extremely similarly. We pass in the distributional version of the data, and use geom_sf_sample, and provide the number of samples via the times argument. Otherwise, all of the ggplot2 syntax just works -- that is, our wishlist is basically intact!
+
+:::
+
+## Spatial Data with Distributions
+::: small
+::::: columns
+::: {.column width="50%"}
+```{r}
+#| echo: true
+toy_temp |>
+  select(1, 5) |>
+  head()
+```
+:::
+::: {.column width="50%"}
+
+```{r}
+#| echo: true
+toy_temp_dist |>
+  select(1:2) |>
+  head()
+```
+:::
+::::::
+:::
+
+::: notes
+Here, I wanted to show you what a tibble looks like compared to a dibble. This is the data we just plotted -- well, sort of -- we would still need to specify a seed in order to have things be repeatable.
+
+You can see that instead of a single value, we have a distribution associated with each value, and then we sample from this distribution. 
+:::
+
 ```{r}
 #| include: false
 
@@ -673,7 +717,9 @@ dive_rest_rdm <- dive_rest_dist |> sample_expand(times = 50, seed = 10293487) |>
 
 ```
 
-# Examples
+
+
+# Example: Otters
 
 ![[[Image Source](https://www.inotternews.co.uk/otter-memes/getting-smarter-steve-otter/)]{.small}](images/Copyright_In_Otter_News_Getting_Smarter_550x550.jpg){fig-alt="A picture of an otter wearing a tie and a nametag with 'Steve' written on it. The caption says 'Steve is not getting smarter as he gets older. He is just running out of stupid things to do.'" width="50%"}
 
@@ -735,7 +781,7 @@ p1 + p2
 ```
 
 
-
+o
 
 # Conclusion
 ## Goal(s) of Uncertainty Visualization
