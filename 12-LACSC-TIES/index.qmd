@@ -134,7 +134,7 @@ If a conclusion is weak, we should still be able to show that, but in a way that
 
 # Uncertainty Visualization Wishlist
 
-![](images/dear-santa.jpg){alt="A christmas wishlist  that says "Dear Santa, my name is (handwritten) 'Susan'. I am (handwritten) 'too many' years old today. This year I have been Nice (handwritten) 'and' Naughty. My Christmas List wishes (handwritten) 'uncertainty visualization tools'. Your Friend, (handwritten) 'Susan Vanderplas'. The letter is bordered with candy canes and features a christmas tree and santa hat on the D in Dear Santa."}
+![](images/dear-santa.jpg){fig-alt="A christmas wishlist  that says "Dear Santa, my name is (handwritten) 'Susan'. I am (handwritten) 'too many' years old today. This year I have been Nice (handwritten) 'and' Naughty. My Christmas List wishes (handwritten) 'uncertainty visualization tools'. Your Friend, (handwritten) 'Susan Vanderplas'. The letter is bordered with candy canes and features a christmas tree and santa hat on the D in Dear Santa."}
 
 ::: notes
  
