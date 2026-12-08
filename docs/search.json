@@ -1796,84 +1796,84 @@
     "href": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "Goals of Uncertainty Visualization",
-    "text": "Goals of Uncertainty Visualization\nCommunicate the Legitimacy of Conclusions"
+    "text": "Goals of Uncertainty Visualization\nCommunicate the Legitimacy of Conclusions\n\n\nOne goal of uncertainty visualization is to say something akin to “see, my data is awesome, look how tight my estimates are!” – that is to communicate the legitimacy of the conclusions.\nHowever, this chart leaves a lot to be desired. It assumes that we know what the error bars on the top of the bar chart mean. And, even in science, there are different conventions\n\ndo the error bars show the standard error?\ndo they shown the 95% confidence interval around the estimate? a 95% prediction interval?\n\nIf the error bar shows the standard error, as this example does, then we also expect the reader to be able to translate this to approximately 2*sigma and imagine what that might be. This is a mental calculation that creates extra cognitive load for the reader."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-1",
     "href": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-1",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "Goal(s) of Uncertainty Visualization",
-    "text": "Goal(s) of Uncertainty Visualization\nCommunicate the Legitimacy of Conclusions\n\n\n\n\nRequires understanding\n\nwhat error bars show (variance)\nhow the error bar is computed (\\(\\pm 1 \\sigma\\))\nhow that translates to real data (most data within 2*bars)"
+    "text": "Goal(s) of Uncertainty Visualization\nCommunicate the Legitimacy of Conclusions\n\n\nNow, consider a chart which shows similar data, but does so in a way that preserves the uncertainty and maintains the form we are used to.\nInstead of rectangular columns, we have a bunch of samples drawn from a distribution that represents the sampling distribution of the quantity we are showing.\nThis chart is simple enough that my mom, who is not quantitative in any way, could at least infer that there is some uncertainty around the quantity shown. She might not get why the uncertainty is there, but at least she won’t have the idea that we know exactly what is going on with more precision than we actually have.\nThis is one goal of uncertainty visualization - to allow people to understand how precisely we know something."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-2",
     "href": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-2",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "Goal(s) of Uncertainty Visualization",
-    "text": "Goal(s) of Uncertainty Visualization\nCommunicate the Legitimacy of Conclusions"
+    "text": "Goal(s) of Uncertainty Visualization\nTransparency\nIn a survey of 90 “visualization authors” recruited from the InfoVis community, respondents mentioned the\n\nimportance of transparency in presentations of data, suggesting that omitting uncertainty was misleading or even lying. 1\n\n\nAnother goal of uncertainty visualization, and one that is becoming more critical as public distrust in science grows, is to communicate transparently.\nIn a survey of 90 visualization researchers and practitioners, Hullman found that many respondents felt that omitting uncertainty was similar to lying to viewers.\nWhile I’m not sure I completely agree with that, it might be a sin of omission.\nIt is important that we communicate to lay people not only that we came to a conclusion, but we show how strong that conclusion is, with all of the potential warts that are attached.\nIf a conclusion is weak, we should still be able to show that, but in a way that makes it clear that there is not a huge difference between quantities.\n\nHullman, Jessica. 2020. “Why Authors Don’t Visualize Uncertainty.” IEEE Transactions on Visualization and Computer Graphics 26(1):130–39. doi:10.1109/TVCG.2019.2934287."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-3",
     "href": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-3",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "Goal(s) of Uncertainty Visualization",
-    "text": "Goal(s) of Uncertainty Visualization\nTransparency\nIn a survey of 90 “visualization authors” recruited from the InfoVis community, respondents mentioned the\n\nimportance of transparency in presentations of data, suggesting that omitting uncertainty was misleading or even lying. 1\n\nHullman, Jessica. 2020. “Why Authors Don’t Visualize Uncertainty.” IEEE Transactions on Visualization and Computer Graphics 26(1):130–39. doi:10.1109/TVCG.2019.2934287."
+    "text": "Goal(s) of Uncertainty Visualization\nMaking accurate decisions under uncertainty\n\nVisualizing uncertainty is just the first step\nUltimate goal: Use the uncertainty to\n\ncommunicate effectively\nsupport better decision-making\n\nggdibbler leverages ggplot2 infrastructure to simplify creating graphics that show uncertainty, statistically\nThese graphics converge to their deterministic equivalents."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-4",
     "href": "12-LACSC-TIES/index.html#goals-of-uncertainty-visualization-4",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "Goal(s) of Uncertainty Visualization",
-    "text": "Goal(s) of Uncertainty Visualization\nMaking accurate decisions under uncertainty\n\nVisualizing uncertainty is just the first step\nUltimate goal: Use the uncertainty to\n\ncommunicate effectively\nsupport better decision-making\n\n\nRequires understanding how we perceive and use charts – whether deterministic or distributional"
+    "text": "Goal(s) of Uncertainty Visualization\nMaking accurate decisions under uncertainty\n\nVisualizing uncertainty is just the first step\nUltimate goal: Use the uncertainty to\n\ncommunicate effectively\nsupport better decision-making\n\nggdibbler leverages ggplot2 infrastructure to simplify creating graphics that show uncertainty, statistically."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#how-should-it-look",
     "href": "12-LACSC-TIES/index.html#how-should-it-look",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "How should it look?",
-    "text": "How should it look?\n\nStatistical validity should translates to perceptual ease\n\nThe higher the variance on an estimate, the harder that estimate is to extract from the plot"
+    "text": "How should it look?\n\nStatistical precision should translates to perceptual ease\n\nThe higher the variance on an estimate, the harder that estimate is to extract from the plot\n\n\n\n\n\n\n\n\n\n\n\nWhen we think about visualizing uncertainty, we can think about how statistics work. It should be harder to visually detect an effect with high variability than it is to detect an effect with low variability at the same signal level. We can think of this as a consideration of visual effect size. In most standard graphics, effect size is not visible, but in the parallel universe with uncertainty graphics, effect size should translate to visual ease."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#dont-want-to-just-show-uncertainty",
     "href": "12-LACSC-TIES/index.html#dont-want-to-just-show-uncertainty",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "Don’t want to just “show uncertainty”",
-    "text": "Don’t want to just “show uncertainty”\n\n\n\nI want to do it in a way that is statistically sensible\nStatistical properties are what differentiate us from the animals"
+    "text": "Don’t want to just “show uncertainty”\n\n\n\nShow uncertainty in a way that is statistically sensible\n\n\nStatistics are what differentiate us from the animals - Harriet Mason \n\n\n\n\n\n\n\n\n\nTo be more specific, we want our graphics to show uncertainty, along with the signal (because they’re not really separable) in a way that is statistically sensible.\nAs Harriet, the student who wrote this package, likes to say, statistics are what differentiate us from the animals. By the way, i have borrowed liberally from Harriet’s slides in this presentation, mostly because I find her drawings to be incredibly charming but also well designed. So, any sketches and drawings you see, and a good many of the plots, are all Harriet’s brilliance that I’m reusing because I have no art skills."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#what-statistical-properties",
     "href": "12-LACSC-TIES/index.html#what-statistical-properties",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "What statistical properties?",
-    "text": "What statistical properties?\nVisualisations are functions"
+    "text": "What statistical properties?\nVisualisations are functions\n\n\nSo, the principle we started from is that statistical graphics are functions of the data – so they are, themselves statistics.\nIf you use the grammar of graphics, which in R means if you use ggplot, then you’re used to this idea that you specify specific function mappings that then translate a data table into a chart.\nThe scales, statistics, geometry, coordinates, and aesthetics in a ggplot2 specification are simply directives for how to transform the data into a plot composed of various geometric objects that have numerical meaning.\nIn this way, graphics are really no different than a t- or z-score in a hypothesis test."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#what-statistical-properties-1",
     "href": "12-LACSC-TIES/index.html#what-statistical-properties-1",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "What statistical properties?",
-    "text": "What statistical properties?\n… that are being applied to a random variable"
+    "text": "What statistical properties?\n… that are being applied to a random variable\n\n\nWhat we can’t forget is that these graphics are applied to random variables, just like their numerical counterparts.\nSo, our graphics should not be seen as any more deterministic than our test statistics."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#what-statistical-properties-2",
     "href": "12-LACSC-TIES/index.html#what-statistical-properties-2",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "What statistical properties?",
-    "text": "What statistical properties?\nSo they should follow continuous mapping theorem"
+    "text": "What statistical properties?\nSo they should follow continuous mapping theorem \n\nBut, if grpahics are functions on random variables, then the continuous mapping theorem should apply.\nIf you haven’t thought about that one for a while, it’s the theorem that says that continuous functions preserve limits even if their arguments are sequences of random variables.\nThat is, as long as the sequence of random variables converges, our graphics should converge too. With increasing sample size, our random graphic should converge to a deterministic equivalent."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#a-density-plot-under-this-system",
     "href": "12-LACSC-TIES/index.html#a-density-plot-under-this-system",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "A density plot under this system",
-    "text": "A density plot under this system\n\n\nFigure 1"
+    "text": "A density plot under this system\n\n\nFigure 1: Convergence of sampled densities and densities of samples under the continuous mapping theorem\n\nSo, we can consider two options: sampling densities, or densities of samples.\nIn the top row, we can think of this as sampling density plots, where we get different observations from the population and so each sample we draw has a slightly different sample density function. As the number of samples contributing to each density increase, our densities converge to a single density plot.\nAlternately, we can consider a situation where we show the density of samples. In this case, as we take more observations, our density plots converge to spikes that are visually equivalent to geom_rug.\nThis latter case is not ideal - we want to show the signal and the noise, in a way that visually converges to a deterministic plot.\nIf you want to take the other approach, Matthew Kay’s ggdist package is a good option. But, the approach in ggdibbler is to try to preserve the mapping itself as variability converges."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#make-this-into-a-ggplot2-extension",
     "href": "12-LACSC-TIES/index.html#make-this-into-a-ggplot2-extension",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "Make this into a ggplot2 extension",
-    "text": "Make this into a ggplot2 extension\nI want a package that does this for every geom & stat"
+    "text": "Make this into a ggplot2 extension\nI want a package that does this for every geom & stat\n\n\nAs our team (mostly Harriet) wrestled with this, Harriet decided to show that this could be done for every geom and every stat.\nSome of the best innovations in statistics come from pure stubbornness, and I hope this is similar, because Harriet wanted ggdibbler stats and geoms to converge to ggplot2 equivalents."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#minds-eye-code",
@@ -1887,27 +1887,55 @@
     "href": "12-LACSC-TIES/index.html#its-a-simple-problem",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "Its a simple problem…",
-    "text": "Its a simple problem…"
+    "text": "Its a simple problem…\n\n\nEssentially, ggdibbler swaps a dibble – a distributional tibble – for a ggplot tibble.\nUsing the distributional package, you can create tibbles with a distribution in each cell.\nThen, the ggdibbler problem becomes how to map the distribution to each ggplot2 geom"
   },
   {
     "objectID": "12-LACSC-TIES/index.html#that-we-make-even-simpler",
     "href": "12-LACSC-TIES/index.html#that-we-make-even-simpler",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "… that we make even simpler",
-    "text": "… that we make even simpler\n\n\n\nRepresent as a set of samples from the random matrix\nOnly distribution representation that can be subbed into any ggplot2 function\n\nMean/median brings us back to the original problem\nPDF leads to the geom_rug problem\nQuantiles need an ordering (problem in figure)"
+    "text": "… that we make even simpler\n\n\n\nRepresent as a set of samples from the random matrix\nOnly distribution representation that can be subbed into any ggplot2 function\n\nMean/median brings us back to the original problem\nPDF leads to the geom_rug problem\nQuantiles need an ordering (problem in figure)\n\n\n\n\n\n\n\n\n\n\n\nFigure 2: Only one variable mapped to the geom\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 3: Two variables mapped to the geom\n\n\n\n\n\n\n\nNow, the idea of how to plot a distribution isn’t exactly straightforward.\nPlotting summary statistics loses the variability, which defeats the point.\nPlotting pdfs leads to the geom_rug situation where the geom mapping is not preserved.\nAnd the problem with quantiles is that it’s hard to order quantiles across multiple dimensions. So, if you have a regression line that has a random intercept and a random slope, the visual mapping of quantiles doesn’t make sense – but the visual mapping of samples does.\nSo, ggdibbler opts to work with distributions by sampling from them and plotting the sampled data in a way that will converge to the deterministic plot, because this is the only thing that will actually preserve the visual mappings."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#and-even-simpler-again",
     "href": "12-LACSC-TIES/index.html#and-even-simpler-again",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "… and even simpler again",
-    "text": "… and even simpler again\n\nStart off with a choropleth map, geom_sf"
+    "text": "… and even simpler again\n\nStart off with a choropleth map, geom_sf\n\n\n\nLet’s see how this works in a spatial context. Here, we have a map of iowa that shows a sinusoidal pattern across the state. Does it exist? Maybe, maybe not.\nLet’s see how we translate this to a random chart with ggdibbler."
   },
   {
     "objectID": "12-LACSC-TIES/index.html#spatial-plots",
     "href": "12-LACSC-TIES/index.html#spatial-plots",
     "title": "Graphics with Distributions and Uncertainty",
     "section": "Spatial Plots",
-    "text": "Spatial Plots\n\n\n\nggplot(toy_temp_mean) +\n  geom_sf(aes(geometry=county_geometry, \n              fill=temp_mean), linewidth=0) +\n  scale_fill_gradientn(colours = basecols) +\n  theme_map() +\n  theme(legend.position = \"bottom\") +\n  ggtitle(\"ggplot2\")\n\n\n\n\n\n\n\n\n\n\nggplot(toy_temp_dist) + \n  geom_sf_sample(aes(geometry = county_geometry, \n                     fill=temp_dist), linewidth=0, times=50) + \n  scale_fill_gradientn(colours = basecols) +\n  theme_map() +\n  theme(legend.position = \"bottom\") +\n  ggtitle(\"ggdibbler\")"
+    "text": "Spatial Plots\n\n\n\nggplot(toy_temp_mean) +\n  geom_sf(aes(geometry=county_geometry, \n              fill=temp_mean), linewidth=0\n          ) +\n  scale_fill_gradientn(colours = basecols) +\n  theme_map() +\n  theme(legend.position = \"bottom\") +\n  ggtitle(\"ggplot2\")\n\n\n\n\n\n\n\nFigure 4\n\n\n\n\n\n\n\nggplot(toy_temp_dist) + \n  geom_sf_sample(aes(geometry = county_geometry, \n                     fill=temp_dist), linewidth=0, \n                 times=50) + \n  scale_fill_gradientn(colours = basecols) +\n  theme_map() +\n  theme(legend.position = \"bottom\") +\n  ggtitle(\"ggdibbler\")\n\n\n\n\n\n\n\nFigure 5"
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#example-sea-otter-dives",
+    "href": "12-LACSC-TIES/index.html#example-sea-otter-dives",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Example: Sea Otter Dives",
+    "text": "Example: Sea Otter Dives\n\nRalls, Katherine, Hatfield, B., and Siniff, D. B. 1995. Foraging patterns of California sea otters based on radiotelemetry Canadian Journal of Zoology, 73 523–531."
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#visualizing-sea-otter-dives",
+    "href": "12-LACSC-TIES/index.html#visualizing-sea-otter-dives",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Visualizing Sea Otter Dives",
+    "text": "Visualizing Sea Otter Dives\n\n\nFigure 6: Otter dives and subsequent surface rest intervals, by prey type."
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#sea-otter-dives",
+    "href": "12-LACSC-TIES/index.html#sea-otter-dives",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Sea Otter Dives",
+    "text": "Sea Otter Dives\n\nRalls, Katherine, Hatfield, B., and Siniff, D. B. 1995. Foraging patterns of California sea otters based on radiotelemetry Canadian Journal of Zoology, 73 523–531."
+  },
+  {
+    "objectID": "12-LACSC-TIES/index.html#ideal-code",
+    "href": "12-LACSC-TIES/index.html#ideal-code",
+    "title": "Graphics with Distributions and Uncertainty",
+    "section": "Ideal Code",
+    "text": "Ideal Code\nThe function is the same. The input is different\n\n# determinsitic ggplot\nggplot(deterministic_data) +\n  geom_tile(aes(x=x, y=y, fill=z))\n\n# random variable ggplot\nggplot(random_data) +\n  geom_tile(aes(x=x, y=y, fill=random_z))\n\n\nHarriet also very much wanted the syntax to be similar… which is not a small thing, if you’ve ever tried to extend ggplot2."
   }
 ]

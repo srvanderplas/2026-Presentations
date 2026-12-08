@@ -29,6 +29,23 @@ theme_set(theme_bw())
 
 # Why Visualize Uncertainty?
 
+::: fragment
+
+Uncertainty is an [inherent]{.emph .large .sage-dk} property     
+of data and statistics -     
+[it is not easily separated or contained.]{.fragment .emph .aggie-blue}
+
+:::
+
+::: notes
+
+Visualization is a critical tool for statisticians, but we typically show either the data or model estimates, or both. As graphics get more complex and data sets get larger, it becomes harder to show the uncertainty that is inherent in statistical models - things get too busy or hard to understand. 
+
+However, we have to acknowledge that uncertainty is an inherent component of data and statistics. We either have samples, which have sampling variability as an inherent component, or we have measurement error, or we have modeling error, or all three -- but we talk about all of that using error distributions that come with statistical models. 
+
+:::
+
+
 ## Goals of Uncertainty Visualization
 
 Communicate the Legitimacy of Conclusions
@@ -43,7 +60,7 @@ tibble(x = dist_normal(5, c(.2, 2)), label = c("Serious science! 🔬", "Amateur
   sample_expand(times=100) |>
   group_by(label) |>
   summarize(mean = mean(x), se = sd(x), lb = mean-se, ub = mean+se) |>
-  ggplot() + geom_hline(yintercept=5) + 
+  ggplot() + #geom_hline(yintercept=5) + 
   geom_col(aes(x = label, y = mean, fill = label)) + 
   geom_errorbar(aes(x = label, ymin = lb, ymax = ub), width = .2) + 
   guides(fill = 'none') + theme(axis.title = element_blank()) 
@@ -51,23 +68,17 @@ ggsave(filename = "uncertainty-bar-chart.png", width=6, height =3, dpi = 300, un
 
 ```
 
+::: notes
 
-## Goal(s) of Uncertainty Visualization
+One goal of uncertainty visualization is to say something akin to "see, my data is awesome, look how tight my estimates are!" -- that is to communicate the legitimacy of the conclusions.
 
-Communicate the Legitimacy of Conclusions
+However, this chart leaves a lot to be desired. It assumes that we know what the error bars on the top of the bar chart mean. And, even in science, there are different conventions 
 
-::: columns
-::: column
-![](uncertainty-bar-chart.png){fig-alt="Bar chart showing two groups: amateurs and serious science. The amateurs bar has a much larger error bar than the serious science bar."}
-:::
+- do the error bars show the standard error? 
+- do they shown the 95% confidence interval around the estimate? a 95% prediction interval?
 
-::: column
-Requires understanding
+If the error bar shows the standard error, as this example does, then we also expect the reader to be able to translate this to approximately 2*sigma and imagine what that might be. This is a mental calculation that creates extra cognitive load for the reader. 
 
-- what error bars show (variance)
-- how the error bar is computed ($\pm 1 \sigma$)
-- how that translates to real data  (most data within 2*bars)
-:::
 :::
 
 ## Goal(s) of Uncertainty Visualization
@@ -85,8 +96,17 @@ tibble(x = dist_normal(5, c(.2, 2)), label = c("Serious science! 🔬", "Amateur
   geom_col_sample(aes(x = label, y = x, fill = label), times= 100) + guides(fill = 'none') + theme(axis.title = element_blank()) + scale_y_continuous_distribution(breaks=c(0:10))
 
 ```
+::: notes
 
+Now, consider a chart which shows similar data, but does so in a way that preserves the uncertainty and maintains the form we are used to. 
 
+Instead of rectangular columns, we have a bunch of samples drawn from a distribution that represents the sampling distribution of the quantity we are showing.
+
+This chart is simple enough that my mom, who is not quantitative in any way, could at least infer that there is some uncertainty around the quantity shown. She might not get why the uncertainty  is there, but at least she won't have the idea that we know exactly what is going on with more precision than we actually have.
+
+This is one goal of uncertainty visualization - to allow people to understand how precisely we know something. 
+
+:::
 
 ## Goal(s) of Uncertainty Visualization
 
@@ -94,66 +114,133 @@ Transparency
 
 In a survey of 90 "visualization authors" recruited from the InfoVis community, respondents mentioned the
 
-> importance of transparency in presentations of data, suggesting that omitting uncertainty was misleading or even lying. ^[Hullman, Jessica. 2020. “Why Authors Don’t Visualize Uncertainty.” IEEE Transactions on Visualization and Computer Graphics 26(1):130–39. doi:10.1109/TVCG.2019.2934287.]
+> importance of transparency in presentations of data, suggesting that omitting uncertainty was misleading or even lying. [^1]
 
+[^1]: Hullman, Jessica. 2020. “Why Authors Don’t Visualize Uncertainty.” IEEE Transactions on Visualization and Computer Graphics 26(1):130–39. doi:10.1109/TVCG.2019.2934287.
 
+::: notes
 
+Another goal of uncertainty visualization, and one that is becoming more critical as public distrust in science grows, is to communicate transparently. 
 
+In a survey of 90 visualization researchers and practitioners, Hullman found that many respondents felt that omitting uncertainty was similar to lying to viewers.
+
+While I'm not sure I completely agree with that, it might be a sin of omission. 
+
+It is important that we communicate to lay people not only that we came to a conclusion, but we show how strong that conclusion is, with all of the potential warts that are attached.
+
+If a conclusion is weak, we should still be able to show that, but in a way that makes it clear that there is not a huge difference between quantities.
+
+:::
 
 # Uncertainty Visualization Wishlist
 
+![](images/dear-santa.jpg){fig-alt="A christmas wishlist  that says "Dear Santa, my name is (handwritten) 'Susan'. I am (handwritten) 'too many' years old today. This year I have been Nice (handwritten) 'and' Naughty. My Christmas List wishes (handwritten) 'uncertainty visualization tools'. Your Friend, (handwritten) 'Susan Vanderplas'. The letter is bordered with candy canes and features a christmas tree and santa hat on the D in Dear Santa." width="30%"}
+
+::: notes
+ 
+:::
+
 ## How should it look?
--   Statistical validity should translates to perceptual ease
-    -   The higher the variance on an estimate, the harder that estimate is to extract from the plot
+
+- Statistical precision should translates to perceptual ease
+  - The higher the variance on an estimate, the harder that estimate is to extract from the plot
 
 :::::: columns
 ::: {.column width="30%"}
 ![](images/noise.svg){fig-alt="Noise is written in large red letters (with variation around it) and signal is written in much smaller letters that are still visible through the noise."}
 :::
-::: {.column width="30%"}
 
+::: {.column width="30%"}
 :::
+
 ::: {.column width="30%"}
 ![](images/signal.svg){fig-alt="Signal is written in large blue letters with noise in fuzzier red letters behind it."}
 :::
 ::::::
 
-## Don't want to just "show uncertainty"
+::: notes
 
-::::: columns
-::: {.column width="40%"}
-- I want to do it in a way that is statistically sensible
-- Statistical properties are what differentiate us from the animals
+When we think about visualizing uncertainty, we can think about how statistics work. It should be harder to visually detect an effect with high variability than it is to detect an effect with low variability at the same signal level. We can think of this as a consideration of visual effect size. In most standard graphics, effect size is not visible, but in the parallel universe with uncertainty graphics, effect size should translate to visual ease. 
 
 :::
 
+
+## Don't want to just "show uncertainty"
+
+::::: columns
 ::: {.column width="60%"}
+- Show uncertainty in a way that is statistically sensible
+
+> Statistics are what differentiate us from the animals <br/>- Harriet Mason
+![](images/harriet.svg){width="10%" style="vertical-align: middle!important;"}
+:::
+
+::: {.column width="40%"}
 ![](images/how-long-can-a-sea-otter-stay-under-water-thesea-org-by-blane-perun.jpg){fig-align="center" fig-alt="Decorative image of a sea otter diving"}
 :::
 :::::
 
+::: notes
+To be more specific, we want our graphics to show uncertainty, along with the signal (because they're not really separable) in a way that is statistically sensible. 
+
+As Harriet, the student who wrote this package, likes to say, statistics are what differentiate us from the animals. By the way, i have borrowed liberally from Harriet's slides in this presentation, mostly because I find her drawings to be incredibly charming but also well designed. So, any sketches and drawings you see, and a good many of the plots, are all Harriet's brilliance that I'm reusing because I have no art skills. 
+
+:::
+
 
 ## What statistical properties?
+
 Visualisations are functions
 
 ![](images/visualfunction.jpeg){fig-align="center"}
 
+::: notes
+
+So, the principle we started from is that statistical graphics are functions of the data -- so they are, themselves statistics. 
+
+If you use the grammar of graphics, which in R means if you use `ggplot`, then you're used to this idea that you specify specific function mappings that then translate a data table into a chart. 
+
+The scales, statistics, geometry, coordinates, and aesthetics in a ggplot2 specification are simply directives for how to transform the data into a plot composed of various geometric objects that have numerical meaning.
+
+In this way, graphics are really no different than a t- or z-score in a hypothesis test. 
+
+:::
 
 ## What statistical properties?
+
 ... that are being applied to a random variable
 
 ![](images/replace.jpeg){fig-align="center"}
 
+::: notes
+
+What we can't forget is that these graphics are applied to random variables, just like their numerical counterparts. 
+
+So, our graphics should not be seen as any more deterministic than our test statistics. 
+
+:::
 
 ## What statistical properties?
-So they should follow continuous mapping theorem
-![](images/visualcmt.jpeg){fig-align="center"}
+
+So they should follow continuous mapping theorem ![](images/visualcmt.jpeg){fig-align="center"}
+
+::: notes
+
+But, if grpahics are functions on random variables, then the continuous mapping theorem should apply.
+
+If you haven't thought about that one for a while, it's the theorem that says that continuous functions preserve limits even if their arguments are sequences of random variables. 
+
+That is, as long as the sequence of random variables converges, our graphics should converge too. With increasing sample size, our random graphic should converge to a deterministic equivalent. 
+
+:::
+
 
 ## A density plot under this system
 
 ```{r}
 #| label: fig-dist-converge
 #| fig-align: center
+#| fig-cap: Convergence of sampled densities and densities of samples under the continuous mapping theorem
 
 set.seed(1)
 density_data <- data.frame(xmean = rnorm(15, 163, 7),
@@ -246,14 +333,37 @@ pv / (p1 | p2 | p3 | p4 ) / (q1 | q2 | q3 | q4)
 
 ```
 
+::: notes
+
+So, we can consider two options: sampling densities, or densities of samples. 
+
+In the top row, we can think of this as sampling density plots, where we get different observations from the population and so each sample we draw has a slightly different sample density function. As the number of samples contributing to each density increase, our densities converge to a single density plot. 
+
+Alternately, we can consider a situation where we show the density of samples. In this case, as we take more observations, our density plots converge to spikes that are visually equivalent to geom_rug. 
+
+This latter case is not ideal - we want to show the signal *and* the noise, in a way that visually converges to a deterministic plot. 
+
+If you want to take the other approach, Matthew Kay's `ggdist` package is a good option. But, the approach in `ggdibbler` is to try to preserve the mapping itself as variability converges. 
+
+:::
+
 
 ## Make this into a `ggplot2` extension
+
 I want a package that does this for every `geom` & `stat`
 
 ![](images/visualconvergence.jpeg){fig-align="center"}
 
+::: notes
 
-## Minds eye code
+As our team (mostly Harriet) wrestled with this, Harriet decided to show that this could be done for every geom and every stat. 
+
+Some of the best innovations in statistics come from pure stubbornness, and I hope this is similar, because Harriet wanted ggdibbler stats and geoms to converge to ggplot2 equivalents.
+
+:::
+
+## Ideal Code
+
 The function is the same. The input is different
 
 ```{r}
@@ -268,41 +378,59 @@ ggplot(random_data) +
   geom_tile(aes(x=x, y=y, fill=random_z))
 ```
 
+::: notes
 
+Harriet also very much wanted the syntax to be similar... which is not a small thing, if you've ever tried to extend ggplot2. 
 
-# Part 3: Making `ggdibbler`
+:::
+
+# `ggdibbler`
+
+::: notes
+
+So, in this next section, I'm going to briefly explain how ggdibbler works, at a high level.
+
+:::
 
 ## Its a simple problem...
 
 ![](images/simpleproblem.jpeg){fig-align="center"}
 
+::: notes
+
+Essentially, ggdibbler swaps a dibble -- a distributional tibble -- for a ggplot tibble. 
+
+Using the `distributional` package, you can create tibbles with a distribution in each cell.
+
+Then, the ggdibbler problem becomes how to map the distribution to each ggplot2 geom
+
+:::
 
 ## ... that we make even simpler {.smaller}
-  
-::::: columns
-::: {.column width="50%"}
-::: {.incremental}
 
+:::::: columns
+:::: {.column width="50%"}
+::: incremental
 - Represent as a set of samples from the random matrix
 
 - Only distribution representation that can be subbed into any `ggplot2` function
 
   - Mean/median brings us back to the original problem
-  
-  - PDF leads to the `geom_rug` problem
-  
-  - Quantiles need an ordering (problem in figure)
-  
-::: 
 
+  - PDF leads to the `geom_rug` problem
+
+  - Quantiles need an ordering (problem in figure)
 :::
+::::
 
 ::: {.column width="50%"}
-
 ```{r}
 #| fig-align: center
-#| fig-height: 6
+#| fig-height: 3
 #| fig-width: 6
+#| fig-cap: Only one variable mapped to the geom
+#| fig-alt: Two plots, showing lines resulting from mapping quantiles (left) and samples (right) to the intercept. All lines have the same slope, the two plots are similar, but there are more gaps in the sample plot, and the gaps are not evenly spaced. 
+#| label: fig-ordering-quantile-1
 
 # Random intercept
 
@@ -336,7 +464,7 @@ q1 <- qdf |>
   scale_colour_continuous_sequential(palette = "Batlow") +
   scale_x_continuous_distribution(limits = c(-2,2)) +
   scale_y_continuous_distribution(limits = c(-2,2)) +
-  ggtitle("a. quantile: intercept") +
+  ggtitle("quantile: intercept") +
   theme(legend.position="none", plot.title = element_text(size = tsize))
 
 q2 <- sdf |>
@@ -346,7 +474,7 @@ q2 <- sdf |>
   scale_colour_continuous_sequential(palette = "Batlow") +
   scale_x_continuous_distribution(limits = c(-2,2)) +
   scale_y_continuous_distribution(limits = c(-2,2)) +
-  ggtitle("b. sample: intercept") +
+  ggtitle("sample: intercept") +
   theme(legend.position="none", plot.title = element_text(size = tsize))
 
 q3 <- qdf |>
@@ -356,7 +484,7 @@ q3 <- qdf |>
   scale_colour_continuous_sequential(palette = "Batlow") +
   scale_x_continuous_distribution(limits = c(-2,2)) +
   scale_y_continuous_distribution(limits = c(-2,2)) +
-  ggtitle("c. quantile: intercept, slope") +
+  ggtitle("quantile: intercept & slope") +
   theme(legend.position="none", plot.title = element_text(size = tsize))
 
 q4 <- sdf |>
@@ -366,20 +494,42 @@ q4 <- sdf |>
   scale_colour_continuous_sequential(palette = "Batlow") +
   scale_x_continuous_distribution(limits = c(-2,2)) +
   scale_y_continuous_distribution(limits = c(-2,2)) +
-  ggtitle("d. sample: intercept, slope") +
+  ggtitle("sample: intercept & slope") +
   theme(legend.position="none", plot.title = element_text(size = tsize))
 
 
-q1 + q2 + q3 + q4 
+q1 + q2 
 
+```
+```{r}
+#| fig-height: 3
+#| fig-width: 6
+#| fig-cap: Two variables mapped to the geom
+#| fig-alt: Two plots, showing lines resulting from mapping quantiles (left) and samples (right) to the intercept and slope simultaneously. There is no implicit ordering when there are two variables with quantiles; this leads to a not-useful quantile display while the sample display clearly shows the variability in lines. 
+#| label: fig-ordering-quantile-2
+q3 + q4 
 ```
 
 :::
-:::::
+::::::
 
 
+::: notes
+
+Now, the idea of how to plot a distribution isn't exactly straightforward. 
+
+Plotting summary statistics loses the variability, which defeats the point.
+
+Plotting pdfs leads to the `geom_rug` situation where the geom mapping is not preserved.
+
+And the problem with quantiles is that it's hard to order quantiles across multiple dimensions. So, if you have a regression line that has a random intercept and a random slope, the visual mapping of quantiles doesn't make sense -- but the visual mapping of samples *does*. 
+
+So, ggdibbler opts to work with distributions by sampling from them and plotting the sampled data in a way that will converge to the deterministic plot, because this is the only thing that will actually preserve the visual mappings. 
+
+:::
 
 ## ... and even simpler again
+
 - Start off with a choropleth map, `geom_sf`
 
 ```{r}
@@ -432,7 +582,15 @@ my_map_data |>
 ```
 
 
-## Spatial Plots  {.smaller}
+::: notes
+
+Let's see how this works in a spatial context. Here, we have a map of iowa that shows a sinusoidal pattern across the state. Does it exist? Maybe, maybe not. 
+
+Let's see how we translate this to a random chart with ggdibbler.
+
+:::
+
+## Spatial Plots {.smaller}
 
 ```{r spatialdata}
 #| echo: false
@@ -444,73 +602,153 @@ toy_temp_mean <- toy_temp |>
 
 ::::: columns
 ::: {.column width="50%"}
-
 ```{r}
 #| echo: true
 #| fig-width: 4
+#| label: fig-ggplot-map-compare
 ggplot(toy_temp_mean) +
   geom_sf(aes(geometry=county_geometry, 
-              fill=temp_mean), linewidth=0) +
+              fill=temp_mean), linewidth=0
+          ) +
   scale_fill_gradientn(colours = basecols) +
   theme_map() +
   theme(legend.position = "bottom") +
   ggtitle("ggplot2")
 
 ```
-
 :::
 
 ::: {.column width="50%"}
-
 ```{r}
 #| echo: true
 #| fig-width: 4
+#| label: fig-ggdibbler-map-compare
 
 ggplot(toy_temp_dist) + 
   geom_sf_sample(aes(geometry = county_geometry, 
-                     fill=temp_dist), linewidth=0, times=50) + 
+                     fill=temp_dist), linewidth=0, 
+                 times=50) + 
   scale_fill_gradientn(colours = basecols) +
   theme_map() +
   theme(legend.position = "bottom") +
   ggtitle("ggdibbler")
 ```
-
 :::
 :::::
 
 ```{r}
-seot <- read_csv("seot_selected_counts.csv")
+#| include: false
+
 
 dive_rest_orig <- tribble(~prey, ~duration_mean, ~duration_se, ~duration_n, ~surface_mean, ~surface_se, ~surface_n,
                      "Mussel", 38.3, 1.16, 161, 68.5, 2.81, 158,
                      "Tunicate", 42.0, 15.14, 5, 48.0, 16.32, 5,
                      "Sea star", 42.6, 6.19, 11, 59.0, 7.47, 11,
                      "Clam", 57.9, 1.73, 181, 99.3, 5.03, 182,
-                     "Crab pugettia", 61.0, 6.40, 40, 119.7, 14.52, 37,
-                     "Crab cancer", 68.7, 5.10, 40, 293.1, 29.30, 47,
+                     "Crab (pugettia)", 61.0, 6.40, 40, 119.7, 14.52, 37,
+                     "Crab (cancer)", 68.7, 5.10, 40, 293.1, 29.30, 47,
                      "Abalone", 68.7, 15.45, 3, 431, 111.29, 4,
-                     "Small prey", 79.1, 2.94, 189, 99.9, 4.54, 188,
+                     "Other small prey", 79.1, 2.94, 189, 99.9, 4.54, 188,
                      "Octopus", 126.9, 14.55, 15, 160.5, 50.97, 13
                      )
-
 dive_rest <- dive_rest_orig |>
   pivot_longer(-prey) |>
   separate("name", into = c("type", "stat")) |>
   pivot_wider(names_from = stat, values_from = value) 
+
+dive_alone <- filter(dive_rest, type == "duration")
+prey_order <- fct_reorder(dive_alone$prey, dive_alone$mean)
+
+dive_rest <- dive_rest |>
+  mutate(prey = factor(prey, levels = levels(prey_order), ordered = T), 
+         type = factor(type, levels = c("duration", "surface"), labels = c("dive", "surface"), ordered = T))
+
+dive_rest_dist <- dive_rest |>
+  mutate(dist = dist_normal(mean, sigma = se) |> dist_truncated(lower = if_else(type == "dive", 10, 5))) |>
+  select(-c(mean, se, n)) |>
+  pivot_wider(names_from = type, values_from = dist) 
+
+dive_rest_rdm <- dive_rest_dist |> sample_expand(times = 50, seed = 10293487) |>
+  pivot_longer(-c(drawID, prey), names_to = "type", values_to = "time")
+
 ```
 
+# Examples
+
+![[[Image Source](https://www.inotternews.co.uk/otter-memes/getting-smarter-steve-otter/)]{.small}](images/Copyright_In_Otter_News_Getting_Smarter_550x550.jpg){fig-alt="A picture of an otter wearing a tie and a nametag with 'Steve' written on it. The caption says 'Steve is not getting smarter as he gets older. He is just running out of stupid things to do.'" width="50%"}
+
+
+## Sea Otter Dives
+
+::: {.smaller}
+Ralls, Katherine, Hatfield, B., and Siniff, D. B. 1995. [Foraging patterns of California sea otters based on radiotelemetry](https://repository.si.edu/handle/10088/497) *Canadian Journal of Zoology*, 73 523–531.
+:::
+
+![](images/clipboard-2849821985.png)
+
+## Visualizing Sea Otter Dives
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4
+#| label: fig-otter-dives
+#| fig-cap: Otter dives and subsequent surface rest intervals, by prey type. 
+p1 <- ggplot(dive_rest) + 
+  geom_point(aes(x = mean, y = prey, color = type), 
+             position = position_dodge(width = 0.8), size = 2, alpha = .5) + 
+  geom_errorbar(aes(x = mean, y = prey, color = type, 
+                    xmin = mean - 1.96*se, xmax = mean + 1.96*se), 
+                width = .4,
+                orientation = "y", 
+                position = position_dodge(width = 0.8)) + 
+  xlab("Time (s)") + ylab("Prey Type") + 
+  scale_color_manual("Operation", values = c("dive" = "#4c6aff", surface = "#ff8100")) + 
+  theme(legend.position.inside = c(.99,.02), legend.justification = c(1, 0), legend.position = "inside") + 
+  ggtitle("Sea Otter Dive and Surface Durations")
+
+
+p2 <- ggplot(dive_rest_rdm) + 
+  geom_point_sample(aes(x = time, y = prey, color = type), 
+             position = position_jitterdodge(dodge.width = 0.8, jitter.height = .1), size = 2, alpha = .5) + 
+  xlab("Time (s)") + ylab("Prey Type") + 
+  scale_color_manual("Operation", values = c("dive" = "#4c6aff", surface = "#ff8100")) + 
+  theme(legend.position.inside = c(.99,.02), legend.justification = c(1, 0), legend.position = "inside") + 
+  guides(color = guide_legend(override.aes = list(alpha = 1))) + 
+  ggtitle("Sea Otter Dive and Surface Durations")
+
+p1 + p2
+# 
+# ggplot(dive_rest_rdm, aes(group = type)) + 
+#   geom_jitter_sample(aes(x = time, y = prey, color = type), 
+#              position = position_jitterdodge(jitter.height = 0.1, 
+#                                              dodge.width = 0.8),
+#              alpha = .25) + 
+#   xlab("Time (s)") + ylab("Prey Type") + 
+#   scale_color_manual("Operation", values = c("dive" = "#4c6aff", surface = "#ff8100")) + 
+#   theme(legend.position.inside = c(.99,.02), legend.justification = c(1, 0), legend.position = "inside") + 
+#   guides(color = guide_legend(override.aes = list(alpha = 1))) + 
+#   ggtitle("Sea Otter Dive and Surface Duration")
+# 
+
+
+
+```
+
+
+
+
+# Conclusion
 ## Goal(s) of Uncertainty Visualization
 
 Making accurate decisions under uncertainty
 
 - Visualizing uncertainty is just the first step
 
-- Ultimate goal: Use the uncertainty to 
+- Ultimate goal: Use the uncertainty to
 
-    - communicate effectively
+  - communicate effectively
 
-    - support better decision-making    
-    
-[Requires understanding how we perceive and use charts -- whether deterministic or distributional]{.fragment}
-
-
+  - support better decision-making
+  
+- `ggdibbler` leverages `ggplot2` infrastructure to simplify creating graphics that show uncertainty, statistically
+- These graphics converge to their deterministic equivalents.
