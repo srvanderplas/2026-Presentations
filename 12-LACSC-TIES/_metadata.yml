@@ -3,9 +3,15 @@ author: "Susan Vanderplas, Harriet Mason, Dianne Cook, Sarah Goodwin"
 date: 2026-12-08
 date-format: long
 from: markdown+emoji
-location: TBD
+location: Mexico City, Mexico
 abstract: |
-  Clever abstract here
+  Adding uncertainty representation in a data visualization can help in decision-making. Existing methods for uncertainty visualization are
+  excellent for helping understand the uncertainty in our data, but they may not be effective at incorporating uncertainty to prevent false
+  conclusions. Successfully preventing false conclusions requires us to communicate the estimate and its error as a single “validity of signal”
+  variable, and doing so proves to be difficult with current methods. This talk will discuss ggdibbler, a ggplot extension that makes it easier to
+  visualize uncertainty in plots for the purposes of preventing these “false signals”. Examples will illustrate how ggdibbler can be seamlessly
+  integrated into existing visualization workflows and highlight the effect of these changes by showing the alternative visualizations ggdibbler
+  produces for choropleth maps.
 talk-type: ['invited', 'web']
 # One or more of seminar, web, invited, contributed, other
 
